@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Code Plagiarism Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <h1>AI Code Plagiarism Detector</h1>
+        <p class="subtitle">
+          Upload two Python files to compare their AST structure and estimate similarity.
+        </p>
+
+        <form class="form" action="{{ url_for('check') }}" method="post" enctype="multipart/form-data">
+          <div class="field">
+            <label for="file1">Python file #1</label>
+            <input id="file1" name="file1" type="file" accept=".py" required />
+          </div>
+
+          <div class="field">
+            <label for="file2">Python file #2</label>
+            <input id="file2" name="file2" type="file" accept=".py" required />
+          </div>
+
+          <button class="btn" type="submit">Check Plagiarism</button>
+        </form>
+
+        {% if error %}
+          <div class="result result--error" role="alert">
+            <div class="result__title">Error</div>
+            <div class="result__value">{{ error }}</div>
+          </div>
+        {% endif %}
+
+        {% if score is not none and level %}
+          <div class="result result--{{ level|lower }}">
+            <div class="result__row">
+              <div class="result__title">Similarity</div>
+              <div class="result__value">{{ "%.2f"|format(score) }}%</div>
+            </div>
+            <div class="result__row">
+              <div class="result__title">Plagiarism level</div>
+              <div class="result__value">{{ level }}</div>
+            </div>
+          </div>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
